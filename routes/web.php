@@ -13,6 +13,7 @@ Route::get('/', function () {
 // 1. Connexion
 Route::get('auth', [AuthController::class, 'showLoginForm'])->name('auth.form');
 Route::post('login', [AuthController::class, 'login'])->name('login');
+// deconnexion 
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 // 2. Inscription
@@ -24,9 +25,9 @@ Route::post('register', [AuthController::class, 'register'])->name('register.sto
 Route::get('auth/mot-de-passe', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
 Route::post('auth/mot-de-passe', [AuthController::class, 'sendResetLinkEmail'])->name('password.email');
 
-// --- ACCÈS SÉCURISÉ (Exemple) ---
+// --- ACCÈS SÉCURISÉ  ---
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
-        return view('dashboard'); // Assurez-vous d'avoir une vue dashboard.blade.php
+        return view('dashboard'); 
     })->name('dashboard');
 });

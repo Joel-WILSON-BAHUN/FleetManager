@@ -246,7 +246,7 @@
             // Activer l'onglet ciblé
             document.getElementById(tabId).classList.add('active');
 
-            // Gérer les styles de boutons actifs/inactifs
+           
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-white/10', 'font-semibold');
                 btn.classList.add('text-blue-100', 'font-medium');
